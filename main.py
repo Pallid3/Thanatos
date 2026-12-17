@@ -87,13 +87,16 @@ CHANNEL_ID = 830453487015428147  # replace
 async def req(): #requesting function
     print("Alustab REQ") # Starting REQ
     for username in targets:
-        oss.make_user_request(username, API_KEY, database)
-        a = analyze.compare_last_two_db(username, database)
-        channel = bot.get_channel(CHANNEL_ID)
-        if channel:
-            await channel.send(f"{username} playcount increased by: {a}")
-        print(f"{username} playcount increased by: {a}")
-        py_sleep(2) # we sleep 2 seconds, cuz I doubt I can do many reqeuest at the time lol
+        try:
+            oss.make_user_request(username, API_KEY, database)
+            a = analyze.compare_last_two_db(username, database)
+            channel = bot.get_channel(CHANNEL_ID)
+            if channel:
+                await channel.send(f"{username} playcount increased by: {a}")
+            print(f"{username} playcount increased by: {a}")
+            py_sleep(2) # we sleep 2 seconds, cuz I doubt I can do many reqeuest at the time lol
+        except:
+            await channel.send(f"{username} has an error for whatever reason")
 
 @bot.command()
 async def manualreq(ctx, database2: str = None): #requesting function
@@ -103,12 +106,16 @@ async def manualreq(ctx, database2: str = None): #requesting function
     if ctx.author.id == 614078933515894804:
         print("Alustab REQ") # Starting REQ
         for username in targets:
-            oss.make_user_request(username, API_KEY, database2)
-            a = analyze.compare_last_two_db(username, database2)
-            if ctx:
-                await ctx.send(f"{username} playcount increased by: {a}")
-            print(f"{username} playcount increased by: {a}")
-            py_sleep(1.25) # we sleep 2 seconds, cuz I doubt I can do many reqeuest at the time lol
+            try:
+                print(f"{username} asds")
+                oss.make_user_request(username, API_KEY, database2)
+                a = analyze.compare_last_two_db(username, database2)
+                if ctx:
+                    await ctx.send(f"{username} playcount increased by: {a}")
+                print(f"{username} playcount increased by: {a}")
+                py_sleep(1.25) # we sleep 2 seconds, cuz I doubt I can do many reqeuest at the time lol
+            except:
+                print(f"{username} fuck you")
     else:
         await ctx.send("Red")
         return
